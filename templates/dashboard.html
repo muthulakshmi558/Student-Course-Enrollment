@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>My Enrollments</h4>
+<a href="{{ url_for('courses') }}" class="btn btn-success mb-3">View Courses</a>
+
+{% if enrollments %}
+  <ul class="list-group">
+    {% for e in enrollments %}
+      <li class="list-group-item">
+        {{ e.course.name }} <span class="text-muted">({{ e.enrolled_at.strftime('%Y-%m-%d %H:%M') }})</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No enrollments yet.</p>
+{% endif %}
+{% endblock %}
